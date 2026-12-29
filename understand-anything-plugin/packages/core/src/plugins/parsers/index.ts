@@ -11,6 +11,7 @@ export { TerraformParser } from "./terraform-parser.js";
 export { MakefileParser } from "./makefile-parser.js";
 export { ShellParser } from "./shell-parser.js";
 export { WolframParser } from "./wolfram-parser.js";
+export { initializeBlockGrammars } from "./block-grammars.js";
 
 import type { PluginRegistry } from "../registry.js";
 import { MarkdownParser } from "./markdown-parser.js";
@@ -26,11 +27,14 @@ import { TerraformParser } from "./terraform-parser.js";
 import { MakefileParser } from "./makefile-parser.js";
 import { ShellParser } from "./shell-parser.js";
 import { WolframParser } from "./wolfram-parser.js";
+import { initializeBlockGrammars } from "./block-grammars.js";
 
 /**
- * Register all built-in standalone parsers with a PluginRegistry.
+ * Initialize block grammars and register all built-in standalone parsers
+ * with a PluginRegistry. Callers must await completion.
  */
-export function registerAllParsers(registry: PluginRegistry): void {
+export async function registerAllParsers(registry: PluginRegistry): Promise<void> {
+  await initializeBlockGrammars();
   registry.register(new MarkdownParser());
   registry.register(new YAMLConfigParser());
   registry.register(new JSONConfigParser());
